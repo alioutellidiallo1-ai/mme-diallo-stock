@@ -2,18 +2,26 @@
 
 import { useEffect, useState } from "react";
 import { supabase } from "../../../lib/supabase";
-import { ArrowLeft, Plus, Save, Trash2 } from "lucide-react";
+import { ArrowLeft, Plus } from "lucide-react";
 import Link from "next/link";
-import { useParams } from "next/navigation";
 
-// Liste de bases pour les tailles
+// Liste de bases pour les tailles (HORS de la fonction)
 const TAILLES_STANDARD = ["S", "M", "L", "XL", "XXL"];
-const TAILLES_ENFANTS = ["2 ans", "4 ans", "6 ans", "8 ans", "10 ans", "12 ans", "14 ans"];
+const TAILLES_ENFANTS = [
+  "2 ans",
+  "4 ans",
+  "6 ans",
+  "8 ans",
+  "10 ans",
+  "12 ans",
+  "14 ans",
+];
 
-export default function ProductDetailClient() {
-  const params = useParams();
-  const productId = params.id as string;
-
+export default function ProductDetailClient({
+  productId,
+}: {
+  productId: string;
+}) {
   const [product, setProduct] = useState<any>(null);
   const [variants, setVariants] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
